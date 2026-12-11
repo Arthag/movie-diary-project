@@ -13,3 +13,4 @@ node_modules/
 # Your TMDB token. config.example.js is the committed template; the copy you
 # make from it is not, and that is the whole point of the split.
 config.js
+/src/config.js
