@@ -1,50 +1,44 @@
-# Project Plan
+# Plan
 
-## Project
-**Name:** 
-Movie Diary Project
+## What we are building
 
-**Team members:** 
-Adrian Firgau, 
-Daniel Rohrlack, 
-Sebastian Thimm  
+We are building a movie diary for film fans who want to keep a personal list of the movies they like.
 
-**Repository:** 
-https://github.com/Arthag/movie-diary-project  
+We will complete a two-page site: a homepage that loads popular movies from TMDB and searches the whole TMDB catalogue in a pop-up, a favourite button on every movie, and a journal page that lists the saved movies with a personal note on each and a way to remove them.
 
-**Presentation:** TBD
+We leave out user accounts, extra pages and any feature beyond FR001–FR017.
 
-## Goal
-Build a two-page diary app using vanilla JavaScript. Users can browse popular movies, search for items, save favourites with personal notes, and manage them in a journal.
+## Team
 
-## Team Guidelines
-- Share responsibility for the project and communicate before editing shared files, especially `main.js`.
-- Create small feature branches and merge all changes into `main` through Pull Requests.
-- Review teammates’ Pull Requests before merging.
-- Use the same Git email on every machine. It must match the progress email above.
-- Ask teammates or the instructor for help if blocked for more than 30 minutes.
+- Adrian - adrianojedaf@hotmail.com
+- Daniel - daniel.rohrlack@gmx.de
+- Sebastian - tbd
 
-## Technical Constraints
-- Use vanilla JavaScript, HTML, and Tailwind CSS via CDN.
-- Do not use build tools, npm packages, Vite, or ES modules.
-- Use `fetch` for API data, DOM manipulation to render the interface, and `localStorage` to store favourites.
-- For Movie Diary, copy `./src/config.example.js` to `./src/config.js` and keep the TMDB token out of Git.
+## Tasks
 
-## Pages and Files
-- `index.html`, `main.js`: homepage, popular items, and search.
-- `journal.html`, `journal.js`: saved favourites and notes.
-- Both pages include a navbar linking to the homepage and journal.
-- `src/tmdb.js`: Bundled function for the communication with the TMDB Api 
+### Setup and layout
 
-## Work Plan
-1. [ ] Agree as a group on Movie Diary or Pokédex Diary.
-2. [ ] Create one public repository from the starter template.
-3. [ ] Set up the two pages, scripts, navbar, and Tailwind CDN.
-4. [ ] Confirm Git identity and branch protection for `main`.
-5. [ ] Build and review the homepage data fetching and card rendering.
-6. [ ] Add search and the results dialog.
-7. [ ] Add `localStorage` favourites and card state toggling.
-8. [ ] Build the journal page, notes, and removal behavior.
-9. [ ] Add loading, empty, and error states.
-10. [ ] Test the complete user flow as a group.
-11. [ ] Prepare the mandatory presentation.
+- [x] Style the UI of both pages with Tailwind CSS utilities via the CDN script, homepage and journal HTML after the design (FR006) - Adrian
+- [x] Set up the two pages: index.html with main.js, journal.html with journal.js (FR007) - Daniel
+- [x] Navbar on both pages, switching between the homepage and the journal (FR008) - Adrian
+
+### Homepage (`main.js`)
+
+- [ ] Fetch popular movies and render them on the homepage on load (FR009) - Daniel
+- [ ] Search input; show the results or a message in a dialog modal (FR010) - <Name>
+- [ ] Movie card: image, title and info of each movie (FR011) - <Name>
+- [ ] "Add to favourites" button that stores the movie as an object in an array in localStorage (FR012) - <Name>
+- [ ] Empty and error states: say so when the movies cannot load or a search finds nothing (FR013) - <Name>
+- [ ] Favourite button shows if the movie is already in the journal, and flips on click (FR014) - <Name>
+
+### Journal (`journal.js`)
+
+- [ ] Journal page lists the favourite movies from localStorage, with image, title and info (FR015) - <Name>
+- [ ] Personal text notes on each saved movie, stored in localStorage (FR016) - <Name>
+- [ ] Remove a saved movie from localStorage and update the view without a full reload (FR017) - <Name>
+
+## Favourite in localStorage
+
+- Key: `"favourites"`, an array of objects.
+- Fields of each object: `id`, `title`, `poster_path`, `release_date`, `vote_average`, `overview`, `note`.
+- "The same movie" means the same TMDB `id`: the favourite button, the journal and remove all look a movie up by its id.
