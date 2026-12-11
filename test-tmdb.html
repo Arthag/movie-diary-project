@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Diary TMDB Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="min-h-screen bg-slate-900 text-slate-200 antialiased">
+    <main class="mx-auto max-w-3xl px-6 py-12">
+      <header class="mb-10">
+        <h2 class="text-4xl font-bold tracking-tight text-white">
+          🎬 TMDB <span class="text-sky-400">Test</span>
+        </h2>
+        <p class="mt-4 leading-relaxed text-slate-400">
+          Make an account at
+          <a
+            class="text-sky-400 underline underline-offset-2 hover:text-sky-300"
+            href="https://developer.themoviedb.org/docs/getting-started"
+            >developer.themoviedb.org</a
+          >
+          and create a token. The token needs to be added in
+          <code class="rounded bg-slate-800 px-1.5 py-0.5 text-sm text-amber-300">src/config.js</code>.
+          There are some functions exported in
+          <code class="rounded bg-slate-800 px-1.5 py-0.5 text-sm text-amber-300">./src/tmdb.js</code>.
+          You can use them in all *.js files by importing them into your *.js file:
+        </p>
+        <pre class="mt-4 overflow-x-auto rounded-lg border border-slate-700 bg-slate-950 p-4 text-sm text-emerald-300"><code>import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';</code></pre>
+        <p class="mt-4 leading-relaxed text-slate-400">
+          There is one change when including your *.js in an HTML file, 
+          you need to add a type=module:
+        </p>
+        <pre class="mt-4 overflow-x-auto rounded-lg border border-slate-700 bg-slate-950 p-4 text-sm text-emerald-300"><code>&lt;script type="module" src="test-tmdb.js"&gt;&lt;/script&gt;</code></pre>
+        <p class="mt-4 leading-relaxed text-slate-400">
+          You find some example use cases in
+          <code class="rounded bg-slate-800 px-1.5 py-0.5 text-sm text-amber-300">test-tmdb.js</code>.
+        </p>
+      </header>
+
+      <section class="space-y-6">
+        <article class="rounded-xl border border-slate-700 bg-slate-800/60 p-6 shadow-lg">
+          <h3 class="text-xl font-semibold text-white">getTMDBData</h3>
+          <p class="mt-2 text-slate-400">
+            The most code-native function:
+            <code class="rounded bg-slate-900 px-1.5 py-0.5 text-sm text-amber-300"
+              >getTMDBData('PATH_TO_THE_API_ENDPOINT', {PARAMS (e.g. query: 'Jungle', language: 'en-US')})</code
+            >
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-700 bg-slate-800/60 p-6 shadow-lg">
+          <h3 class="text-xl font-semibold text-white">TMDB_Popular</h3>
+          <p class="mt-2 text-slate-400">
+            Get the popular movies. Optionally you can pass the query params defined for it:
+            <a
+              class="text-sky-400 underline underline-offset-2 hover:text-sky-300"
+              href="https://developer.themoviedb.org/reference/movie-popular-list"
+              >API: TMDB Popular</a
+            >
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-700 bg-slate-800/60 p-6 shadow-lg">
+          <h3 class="text-xl font-semibold text-white">TMDB_Search</h3>
+          <p class="mt-2 text-slate-400">
+            Search for a movie. You can pass a string or an object. A string just searches for movies
+            containing that string. An object takes the query params defined by:
+            <a
+              class="text-sky-400 underline underline-offset-2 hover:text-sky-300"
+              href="https://developer.themoviedb.org/reference/search-movie"
+              >API: TMDB Search</a
+            >
+          </p>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="test-tmdb.js"></script>
+  </body>
+</html>
