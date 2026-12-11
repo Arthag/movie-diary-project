@@ -1,3 +1,4 @@
+import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
 // journal.js — Journal page
 //
 // Yours to type, same as main.js. The markers are landmarks, not structure.

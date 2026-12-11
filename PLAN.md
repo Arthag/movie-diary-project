@@ -12,6 +12,7 @@ We leave out user accounts, extra pages and any feature beyond FR001–FR017.
 
 - Adrian - adrianojedaf@hotmail.com
 - Daniel - daniel.rohrlack@gmx.de
+- Sebastian - tbd
 
 ## Tasks
 

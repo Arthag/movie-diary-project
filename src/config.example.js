@@ -14,4 +14,4 @@
 // the course. Until then: keep it out of git, and if it ever does get committed,
 // generate a new one — a token that has been public once stays burned.
 
-const TMDB_TOKEN = "paste-your-TMDB-read-access-token-here";
+export const TMDB_TOKEN = "paste-your-TMDB-read-access-token-here";
