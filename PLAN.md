@@ -17,9 +17,9 @@ We leave out user accounts, extra pages and any feature beyond FR001–FR017.
 
 ### Setup and layout
 
-- [ ] Style the UI of both pages with Tailwind CSS utilities via the CDN script, homepage and journal HTML after the design (FR006) - Adrian
+- [x] Style the UI of both pages with Tailwind CSS utilities via the CDN script, homepage and journal HTML after the design (FR006) - Adrian
 - [x] Set up the two pages: index.html with main.js, journal.html with journal.js (FR007) - Daniel
-- [ ] Navbar on both pages, switching between the homepage and the journal (FR008) - Adrian
+- [x] Navbar on both pages, switching between the homepage and the journal (FR008) - Adrian
 
 ### Homepage (`main.js`)
 
