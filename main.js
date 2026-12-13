@@ -102,8 +102,7 @@ function createMovieCard(movie) {
   button.type = 'button';
   button.dataset.movieId = movie.id;
   button.setAttribute('aria-pressed', 'false');
-  button.className = 'group mt-3 flex items-center justify-center gap-2 rounded-full border border-amber/40 py-2 text-xs font-semibold text-amber transition hover:bg-amber/10 aria-pressed:border-amber aria-pressed:bg-amber aria-pressed:text-ink';
-
+  button.className = 'group mt-3 flex items-center justify-center gap-2 rounded-full border border-amber/40 py-2 text-xs font-semibold text-amber transition hover:bg-amber/10 aria-pressed:border-amber aria-pressed:bg-amber aria-pressed:text-white aria-pressed:hover:bg-amber-light';
   const plus = document.createElement('span');
   plus.className = 'max-[361px]:hidden';
   plus.textContent = '＋ ';
