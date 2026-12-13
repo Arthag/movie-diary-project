@@ -196,7 +196,9 @@
         </div>
 
         <!-- Filled by JS: the movie cards, or the error message (give the message col-span-full) -->
-        <div id="popular-movies" class="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"></div>
+        <div id="popular-movies">
+          <div class="popular-movies-wrapper grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"></div>
+        </div>
       </section>
     </main>
 
@@ -218,7 +220,7 @@
             <!-- Filled by JS: Results for “{query}” -->
             <h2 id="search-title" class="font-display text-2xl font-bold"></h2>
             <form method="dialog">
-              <button type="submit" aria-label="Close search" class="flex size-8 items-center justify-center rounded-full border border-dust/40 text-dust transition hover:border-cream hover:text-cream">
+              <button aria-label="Close search" class="flex size-8 items-center justify-center rounded-full border border-dust/40 text-dust transition hover:border-cream hover:text-cream">
                 <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
@@ -226,8 +228,7 @@
             </form>
           </div>
           <!-- Filled by JS: "{n} films found" + the result cards, or the no-results / error message -->
-          <div id="search-results" class="max-h-[65vh] overflow-y-auto"></div>
-        </div>
+                    <div id="search-results" class="flex max-h-[65vh] flex-wrap justify-center gap-5 overflow-y-auto p-1 *:w-[calc(50%_-_0.625rem)] max-[451px]:*:w-full sm:*:w-[calc((100%_-_2.5rem)/3)]"></div>
       </div>
     </dialog>
 

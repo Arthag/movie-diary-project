@@ -25,14 +25,33 @@ import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
 // ─── FR009 · Fetch popular movies ────────────────────────────────────────────
 // Fetch the popular movies from TMDB and show them on this page.
 
-const popularMoviesResponse = await getTMDBData('movie/popular');
-const popularMovies = popularMoviesResponse.results;
 const popularMoviesContainer = document.querySelector("#popular-movies");
+const popularMoviesContainerWrapper = document.querySelector("#popular-movies .popular-movies-wrapper");
 
-popularMovies.forEach((movie) => {
-    popularMoviesContainer.append(createMovieCard(movie));
-})
+try {
+    const popularMoviesResponse = await getTMDBData('movie/popular');
+    const popularMovies = popularMoviesResponse.results;
 
+    if (popularMovies.length === 0) {
+        popularMoviesContainerWrapper.append(createMessage('No popular films to show right now.'));
+    } else {
+        popularMovies.forEach((movie) => {
+            popularMoviesContainerWrapper.append(createMovieCard(movie));
+        })
+    }
+} catch (error) {
+    console.error(error);
+    popularMoviesContainerWrapper.preppend(createMessage('The films could not be loaded. Please try again later.', popularMoviesContainer));
+}
+
+function createMessage(text, container) {
+    let messageElement = document.createElement('span');
+    messageElement.textContent = text;
+    container.append(messageElement);
+}
+
+// ─── FR011 · Movie cards ─────────────────────────────────────────────────────
+// One card per movie: image, title, and enough info to be worth looking at.
 function createMovieCard(movie) {
   let year = '—';
   if (movie.release_date) {
@@ -109,15 +128,33 @@ function createMovieCard(movie) {
 // A search bar. On submit, show the results — or a "nothing found" message — in
 // a <dialog>.
 
+const searchForm = document.querySelector('#search-form');
+searchForm.addEventListener('submit', handleSearchDialog);
 
+async function handleSearchDialog(e) {
+    e.preventDefault();
 
+    let searchInput = document.querySelector('#search-input');
+    let searchInputValue = searchInput.value.trim();
 
+    if (!searchInputValue) {
+        return
+    }
 
-// ─── FR011 · Movie cards ─────────────────────────────────────────────────────
-// One card per movie: image, title, and enough info to be worth looking at.
+    let searchResult = await TMDB_Search(searchInputValue);
+    let searchMovieResult = searchResult.results;
+    let searchDialogElement = document.querySelector('#search-dialog');
+    let searchDialogResults = document.querySelector('#search-results');
 
+    searchDialogResults.replaceChildren();
 
+    searchMovieResult.forEach((movie) => {
+        searchDialogResults.append(createMovieCard(movie));
+    })
 
+    searchForm.reset();
+    searchDialogElement.showModal();
+}
 
 
 // ─── FR012 · Add to favourites ───────────────────────────────────────────────
