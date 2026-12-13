@@ -33,7 +33,7 @@ try {
     const popularMovies = popularMoviesResponse.results;
 
     if (popularMovies.length === 0) {
-        popularMoviesContainerWrapper.append(createMessage('No popular films to show right now.'));
+        popularMoviesContainerWrapper.append(addErrorMessage('No popular films to show right now.'));
     } else {
         popularMovies.forEach((movie) => {
             popularMoviesContainerWrapper.append(createMovieCard(movie));
@@ -41,10 +41,10 @@ try {
     }
 } catch (error) {
     console.error(error);
-    popularMoviesContainerWrapper.preppend(createMessage('The films could not be loaded. Please try again later.', popularMoviesContainer));
+    addErrorMessage('The films could not be loaded. Please try again later.', popularMoviesContainer);
 }
 
-function createMessage(text, container) {
+function addErrorMessage(text, container) {
     let messageElement = document.createElement('span');
     messageElement.textContent = text;
     container.append(messageElement);
