@@ -212,8 +212,7 @@
       aria-labelledby="search-title"
       class="m-auto w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl bg-booth text-cream shadow-2xl ring-1 shadow-amber/20 ring-white/10 backdrop:bg-ink/70 backdrop:backdrop-blur-sm"
     >
-      <div class="flex">
-        <div class="film-strip-card bg-frame"></div>
+      <div class="flex before:film-strip-card before:bg-frame after:film-strip-card after:bg-frame">
         <div class="min-w-0 flex-1 p-5 sm:p-6">
           <div class="mb-4 flex items-center justify-between gap-4">
             <!-- Filled by JS: Results for “{query}” -->
@@ -229,7 +228,6 @@
           <!-- Filled by JS: "{n} films found" + the result cards, or the no-results / error message -->
           <div id="search-results" class="max-h-[65vh] overflow-y-auto"></div>
         </div>
-        <div class="film-strip-card bg-frame"></div>
       </div>
     </dialog>
 
