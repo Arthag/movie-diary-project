@@ -25,7 +25,7 @@ We leave out user accounts, extra pages and any feature beyond FR001–FR017.
 ### Homepage (`main.js`)
 
 - [X] Fetch popular movies and render them on the homepage on load (FR009) - Adrian
-- [ ] Search input; show the results or a message in a dialog modal (FR010) - <Name>
+- [X] Search input; show the results or a message in a dialog modal (FR010) - Adrian
 - [ ] "Add to my reel" button that stores the movie as an object in an array in localStorage (FR012) - <Name>
 - [ ] Empty and error states: say so when the movies cannot load or a search finds nothing (FR013) - <Name>
 - [ ] Favourite button shows if the movie is already in the journal, and flips on click (FR014) - <Name>

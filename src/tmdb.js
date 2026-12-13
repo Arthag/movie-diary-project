@@ -21,7 +21,7 @@ export const getTMDBData = async (path, param={}) => {
     return await res.json();
 }
 
-//Easy function for Search 
+//Easy function for Search
 export const TMDB_Search = (input = {}) => {
   const params =
     typeof input === 'string'
