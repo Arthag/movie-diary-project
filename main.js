@@ -1,10 +1,10 @@
 /*
 ##### EXAMPLE FOR YOU, IF YOU WANT TO TEST HAVE a look in test-tmdb.js
+*/
+
 import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
 const basic = await getTMDBData('movie/popular');
 console.log("getTMDBData:", basic);
-*/
-
 
 
 // main.js — Homepage
