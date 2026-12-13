@@ -24,7 +24,7 @@ We leave out user accounts, extra pages and any feature beyond FR001–FR017.
 
 ### Homepage (`main.js`)
 
-- [ ] Fetch popular movies and render them on the homepage on load (FR009) - Daniel
+- [ ] Fetch popular movies and render them on the homepage on load (FR009) - Adrian
 - [ ] Search input; show the results or a message in a dialog modal (FR010) - <Name>
 - [ ] Movie card: image, title and info of each movie (FR011) - <Name>
 - [ ] "Add to favourites" button that stores the movie as an object in an array in localStorage (FR012) - <Name>
