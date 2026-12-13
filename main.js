@@ -5,6 +5,7 @@ const basic = await getTMDBData('movie/popular');
 console.log("getTMDBData:", basic);
 */
 
+import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
 
 
 // main.js — Homepage
@@ -24,9 +25,85 @@ console.log("getTMDBData:", basic);
 // ─── FR009 · Fetch popular movies ────────────────────────────────────────────
 // Fetch the popular movies from TMDB and show them on this page.
 
+const popularMoviesResponse = await getTMDBData('movie/popular');
+const popularMovies = popularMoviesResponse.results;
+const popularMoviesContainer = document.querySelector("#popular-movies");
 
+popularMovies.forEach((movie) => {
+    popularMoviesContainer.append(createMovieCard(movie));
+})
 
+function createMovieCard(movie) {
+  let year = '—';
+  if (movie.release_date) {
+    year = movie.release_date.slice(0, 4);
+  }
 
+  let poster = 'img/no-poster.jpg';
+  if (movie.poster_path) {
+    poster = 'https://image.tmdb.org/t/p/w500' + movie.poster_path;
+  }
+
+  const article = document.createElement('article');
+  article.className = 'flex overflow-hidden rounded-lg bg-frame shadow-lg ring-1 ring-white/5 transition hover:-translate-y-1 hover:ring-amber/40 before:film-strip-card after:film-strip-card';
+
+  const content = document.createElement('div');
+  content.className = 'flex min-w-0 flex-1 flex-col py-3';
+
+  const img = document.createElement('img');
+  img.src = poster;
+  img.alt = movie.title + ' poster';
+  img.className = 'aspect-2/3 w-full rounded-sm object-cover';
+
+  const info = document.createElement('div');
+  info.className = 'flex flex-1 flex-col px-1 pt-3';
+
+  const h3 = document.createElement('h3');
+  h3.className = 'truncate font-semibold';
+  h3.title = movie.title;
+  h3.textContent = movie.title;
+
+  const p = document.createElement('p');
+  p.className = 'mt-1 flex items-center gap-2 text-xs text-dust';
+
+  const yearSpan = document.createElement('span');
+  yearSpan.textContent = year;
+
+  const dot = document.createElement('span');
+  dot.setAttribute('aria-hidden', 'true');
+  dot.textContent = '·';
+
+  const ratingSpan = document.createElement('span');
+  ratingSpan.className = 'text-amber';
+  ratingSpan.textContent = '★ ' + movie.vote_average.toFixed(1);
+
+  p.append(yearSpan, dot, ratingSpan);
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.movieId = movie.id;
+  button.setAttribute('aria-pressed', 'false');
+  button.className = 'group mt-3 flex items-center justify-center gap-2 rounded-full border border-amber/40 py-2 text-xs font-semibold text-amber transition hover:bg-amber/10 aria-pressed:border-amber aria-pressed:bg-amber aria-pressed:text-ink';
+
+  const plus = document.createElement('span');
+  plus.className = 'max-[361px]:hidden';
+  plus.textContent = '＋ ';
+
+  const addText = document.createElement('span');
+  addText.className = 'group-aria-pressed:hidden';
+  addText.append(plus, 'Add to my reel');
+
+  const onReelText = document.createElement('span');
+  onReelText.className = 'hidden group-aria-pressed:inline';
+  onReelText.textContent = '✓ On my reel';
+
+  button.append(addText, onReelText);
+  info.append(h3, p, button);
+  content.append(img, info);
+  article.append(content);
+
+  return article;
+}
 
 // ─── FR010 · Search with dialog ──────────────────────────────────────────────
 // A search bar. On submit, show the results — or a "nothing found" message — in
