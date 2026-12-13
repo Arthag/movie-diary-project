@@ -64,7 +64,7 @@ function createMovieCard(movie) {
   }
 
   const article = document.createElement('article');
-  article.className = 'flex overflow-hidden rounded-lg bg-frame shadow-lg ring-1 ring-white/5 transition hover:-translate-y-1 hover:ring-amber/40 before:film-strip-card after:film-strip-card';
+  article.className = 'flex overflow-hidden rounded-lg bg-frame shadow-lg ring-1 ring-white/5 transition before:film-strip-card after:film-strip-card';
 
   const content = document.createElement('div');
   content.className = 'flex min-w-0 flex-1 flex-col py-3';
