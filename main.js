@@ -6,7 +6,7 @@ console.log("getTMDBData:", basic);
 */
 
 import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
-
+let favouriteMoviesIds = [];
 
 // main.js — Homepage
 //
@@ -101,8 +101,18 @@ function createMovieCard(movie) {
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.movieId = movie.id;
-  button.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', isFavourite(movie));
   button.className = 'group mt-3 flex items-center justify-center gap-2 rounded-full border border-amber/40 py-2 text-xs font-semibold text-amber transition hover:bg-amber/10 aria-pressed:border-amber aria-pressed:bg-amber aria-pressed:text-white aria-pressed:hover:bg-amber-light';
+
+  button.addEventListener('click', () => {
+    const isSaved = toggleFavourite(movie);
+    const sameMovieButtons = document.querySelectorAll(`button[data-movie-id="${movie.id}"]`);
+
+    sameMovieButtons.forEach((movieButton) => {
+      movieButton.setAttribute('aria-pressed', isSaved);
+    });
+  });
+
   const plus = document.createElement('span');
   plus.className = 'max-[361px]:hidden';
   plus.textContent = '＋ ';
@@ -160,8 +170,19 @@ async function handleSearchDialog(e) {
 // An "add to favourites" button. The movie is stored as an object, in an array,
 // in localStorage — the Journal page reads it back out from there.
 
+function toggleFavourite(movie) {
+  if (favouriteMoviesIds.includes(movie.id)) {
+    favouriteMoviesIds = favouriteMoviesIds.filter((id) => id !== movie.id);
+    return false;
+  }
 
+  favouriteMoviesIds.push(movie.id);
+  return true;
+}
 
+function isFavourite(movie) {
+  return favouriteMoviesIds.includes(movie.id);
+}
 
 // ─── FR013 · Empty and error states ──────────────────────────────────────────
 // When the films cannot be loaded — TMDB is down, the token is wrong, the wifi
