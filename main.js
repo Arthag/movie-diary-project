@@ -34,6 +34,7 @@ updateReelCount(favouriteMoviesObjects.length);
 // ─── FR009 · Fetch popular movies ────────────────────────────────────────────
 // Fetch the popular movies from TMDB and show them on this page.
 
+const popularMoviesContainer = document.querySelector("#popular-movies");
 const popularMoviesContainerWrapper = document.querySelector("#popular-movies .popular-movies-wrapper");
 
 try {
@@ -49,7 +50,7 @@ try {
     }
 } catch (error) {
     console.error(error);
-    addErrorMessage('The films could not be loaded. Please try again later.', popularMoviesContainerWrapper);
+    addErrorMessage('The films could not be loaded. Please try again later.', popularMoviesContainer);
 }
 
 function addErrorMessage(text, container) {
