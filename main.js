@@ -5,7 +5,7 @@ const basic = await getTMDBData('movie/popular');
 console.log("getTMDBData:", basic);
 */
 
-import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
+import { getTMDBData, TMDB_Popular, TMDB_Search, TMDB_Trailer } from './src/tmdb.js';
 let favouriteMoviesObjects;
 let favouriteMoviesIds;
 
@@ -15,7 +15,7 @@ function loadFavourites() {
 };
 
 loadFavourites();
-
+updateReelCount(favouriteMoviesObjects.length);
 
 // main.js — Homepage
 //
@@ -83,6 +83,9 @@ function createMovieCard(movie) {
   img.alt = movie.title + ' poster';
   img.className = 'aspect-2/3 w-full rounded-sm object-cover';
 
+  const posterButton = createPosterButton(movie, img);
+  posterButton.classList.add('w-full', 'rounded-sm');
+
   const info = document.createElement('div');
   info.className = 'flex flex-1 flex-col px-1 pt-3';
 
@@ -136,10 +139,56 @@ function createMovieCard(movie) {
 
   button.append(addText, onReelText);
   info.append(h3, p, button);
-  content.append(img, info);
+  content.append(posterButton, info);
   article.append(content);
 
   return article;
+}
+
+function createPosterButton(movie, img) {
+  const posterButton = document.createElement('button');
+  posterButton.type = 'button';
+  posterButton.className = 'group/poster relative flex overflow-hidden';
+  posterButton.setAttribute('aria-label', 'Play trailer: ' + movie.title);
+  posterButton.addEventListener('click', () => openTrailer(movie));
+
+  const overlay = document.createElement('span');
+  overlay.className = 'absolute inset-0 flex items-center justify-center bg-ink/60 opacity-0 transition group-hover/poster:opacity-100 group-focus-visible/poster:opacity-100';
+  overlay.innerHTML = '<span class="flex size-14 scale-90 items-center justify-center rounded-full bg-amber text-ink shadow-lg ring-4 ring-amber/30 transition group-hover/poster:scale-100"><svg class="ml-1 size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>';
+
+  posterButton.append(img, overlay);
+  return posterButton;
+}
+
+async function openTrailer(movie) {
+  const dialog = document.querySelector('#trailer-dialog');
+  const player = document.querySelector('#trailer-player');
+
+  document.querySelector('#trailer-title').textContent = movie.title;
+  player.replaceChildren('Loading trailer…');
+  dialog.onclose = () => player.replaceChildren();
+  dialog.showModal();
+
+  try {
+    const trailers = await TMDB_Trailer(movie.id);
+    if (!dialog.open) return;
+
+    if (trailers.length === 0) {
+      player.replaceChildren('The trailer could not be loaded.');
+      return;
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube.com/embed/' + trailers[0].key + '?autoplay=1';
+    iframe.title = movie.title + ' trailer';
+    iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.className = 'size-full';
+    player.replaceChildren(iframe);
+  } catch (error) {
+    console.error(error);
+    player.replaceChildren('The trailer could not be loaded.');
+  }
 }
 
 // ─── FR010 · Search with dialog ──────────────────────────────────────────────
@@ -203,7 +252,14 @@ function toggleFavourite(movie) {
     returnValue = true;
   }
   localStorage.setItem('favourites', JSON.stringify(favouriteMoviesObjects));
+  updateReelCount(favouriteMoviesObjects.length);
   return returnValue;
+}
+
+function updateReelCount(count) {
+  const badge = document.querySelector('#reel-count');
+  badge.textContent = count > 99 ? '99+' : count;
+  badge.hidden = count === 0;
 }
 
 function isFavourite(movie) {
