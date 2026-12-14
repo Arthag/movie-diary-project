@@ -8,6 +8,7 @@ const storageKey = 'favourites';
 const favoritesListElement = document.querySelector('#favourites-list');
 const favoritesCountElement = document.querySelector('#favourites-count');
 let favoritesList = JSON.parse(localStorage.getItem(storageKey) || '[]');
+const originalOrder = favoritesList.map((movie) => movie.id);
 
 const createFavoriteMovieCard = (movie) => {
   let year = '—';
@@ -268,6 +269,7 @@ function toggleCut(movie) {
     favoritesList = favoritesList.filter((item) => item.id !== movie.id);
   } else {
     favoritesList.push(movie);
+    favoritesList.sort((a, b) => originalOrder.indexOf(a.id) - originalOrder.indexOf(b.id));
   }
 
   localStorage.setItem(storageKey, JSON.stringify(favoritesList));
