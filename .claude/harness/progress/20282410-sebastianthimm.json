@@ -16,6 +16,25 @@
         "f81ee23469cf339e067d8a0023f74c672f03e72d",
         "403afdb9882ec73a8af6c278e7c16662926ea144"
       ]
+    },
+    {
+      "task": "FR013",
+      "at": "2026-12-14T13:18:56.998Z",
+      "route": "written",
+      "branch": "FR013-empty-and-error-states",
+      "commits": [
+        "1266108fb8fdb700886d47a5f0423f0025b80425",
+        "25f0569242f25cc7f13346ea841dde3821d3f3c1",
+        "2b90f1f31a10370346ee87e6c154d5b4928b26f0",
+        "c92f8d71458dbddc6a4e7df7b868494af4fda7e9",
+        "62abf6a2e97609093981d98207e9d3978576c3ce",
+        "c4ef0a8d61624214088760cd5135bf8cca1c76a8",
+        "7cbb57e20ea88530faa6d2fbd911d442ca393e73",
+        "98e67256ecd23f562fc8fff0abe45cadd7dd88e6",
+        "d61fab691513eea38028606c838080338efabb32",
+        "f81ee23469cf339e067d8a0023f74c672f03e72d",
+        "403afdb9882ec73a8af6c278e7c16662926ea144"
+      ]
     }
   ]
 }

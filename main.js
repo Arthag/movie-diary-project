@@ -26,7 +26,6 @@ let favouriteMoviesIds = favouriteMoviesObjects.map((movie) => movie.id);
 // ─── FR009 · Fetch popular movies ────────────────────────────────────────────
 // Fetch the popular movies from TMDB and show them on this page.
 
-const popularMoviesContainer = document.querySelector("#popular-movies");
 const popularMoviesContainerWrapper = document.querySelector("#popular-movies .popular-movies-wrapper");
 
 try {
@@ -34,7 +33,7 @@ try {
     const popularMovies = popularMoviesResponse.results;
 
     if (popularMovies.length === 0) {
-        popularMoviesContainerWrapper.append(addErrorMessage('No popular films to show right now.'));
+        addErrorMessage('No popular films to show right now.', popularMoviesContainerWrapper);
     } else {
         popularMovies.forEach((movie) => {
             popularMoviesContainerWrapper.append(createMovieCard(movie));
@@ -42,7 +41,7 @@ try {
     }
 } catch (error) {
     console.error(error);
-    addErrorMessage('The films could not be loaded. Please try again later.', popularMoviesContainer);
+    addErrorMessage('The films could not be loaded. Please try again later.', popularMoviesContainerWrapper);
 }
 
 function addErrorMessage(text, container) {
@@ -152,16 +151,26 @@ async function handleSearchDialog(e) {
         return
     }
 
-    let searchResult = await TMDB_Search(searchInputValue);
-    let searchMovieResult = searchResult.results;
     let searchDialogElement = document.querySelector('#search-dialog');
     let searchDialogResults = document.querySelector('#search-results');
-
+    
     searchDialogResults.replaceChildren();
-
-    searchMovieResult.forEach((movie) => {
-        searchDialogResults.append(createMovieCard(movie));
-    })
+    
+    try {
+      let searchResult = await TMDB_Search(searchInputValue);
+      let searchMovieResult = searchResult.results;
+      
+      if (searchMovieResult.length === 0) {
+        addErrorMessage('No matching films found.', searchDialogResults);
+      } else {
+        searchMovieResult.forEach((movie) => {
+            searchDialogResults.append(createMovieCard(movie));
+        })
+      }
+    } catch (error) {
+      console.error(error);
+      addErrorMessage('The search results could not be loaded. Please try again later.', searchDialogResults);
+    }
 
     searchForm.reset();
     searchDialogElement.showModal();
