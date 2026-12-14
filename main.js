@@ -6,8 +6,16 @@ console.log("getTMDBData:", basic);
 */
 
 import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
-let favouriteMoviesObjects = JSON.parse(localStorage.getItem('favourites')) || [];
-let favouriteMoviesIds = favouriteMoviesObjects.map((movie) => movie.id);
+let favouriteMoviesObjects;
+let favouriteMoviesIds;
+
+function loadFavourites() {
+  favouriteMoviesObjects = JSON.parse(localStorage.getItem('favourites')) || [];
+  favouriteMoviesIds = favouriteMoviesObjects.map((movie) => movie.id);
+};
+
+loadFavourites();
+
 
 // main.js — Homepage
 //
@@ -215,3 +223,13 @@ function isFavourite(movie) {
 // ─── FR014 · The favourite button knows ──────────────────────────────────────
 // A card's favourite button shows whether that film is already in the journal,
 // and flips when clicked, without the whole list being drawn again.
+
+window.addEventListener('storage', (e) => {
+  if (e.key !== 'favourites') return;
+  loadFavourites();
+  let allFavouriteButtons = document.querySelectorAll('button[data-movie-id]');
+  allFavouriteButtons.forEach((button) => {
+    const isSaved = favouriteMoviesIds.includes(Number(button.dataset.movieId));
+    button.setAttribute('aria-pressed', isSaved);
+  });
+})
