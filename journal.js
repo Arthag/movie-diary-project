@@ -3,7 +3,7 @@
 // Yours to type, same as main.js. The markers are landmarks, not structure.
 // import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
 
-const storageKey = 'favoritesIds';
+const storageKey = 'favourites';
 const favoritesListElement = document.querySelector('#favourites-list');
 const favoritesCountElement = document.querySelector('#favourites-count');
 let favoritesList = JSON.parse(localStorage.getItem(storageKey) || '[]');
