@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Movie Diary</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
     <!-- Fonts: Playfair Display (titles), Inter (body), Special Elite (typewriter labels) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -73,7 +74,7 @@
   </head>
   <body class="flex min-h-screen flex-col bg-ink font-sans text-cream antialiased">
     <!-- Navbar -->
-    <header class="bg-booth">
+    <header class="sticky top-0 z-50 bg-booth/85 backdrop-blur-md">
       <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <a href="index.html" class="flex shrink-0 items-center gap-2 font-display text-lg font-extrabold sm:text-xl">
           <svg class="size-7 text-amber motion-safe:animate-spin-slow" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -92,7 +93,10 @@
             <a href="index.html" aria-current="page" class="rounded-full bg-amber px-3 py-2 font-semibold text-ink transition hover:bg-amber-light sm:px-4">Now Showing</a>
           </li>
           <li>
-            <a href="journal.html" class="rounded-full px-3 py-2 text-dust transition hover:text-cream sm:px-4">My Reel</a>
+            <a href="journal.html" class="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-dust transition hover:text-cream sm:px-4">
+              My Reel
+              <span id="reel-count" hidden class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber px-1.5 text-[0.6875rem] leading-none font-bold text-ink tabular-nums"></span>
+            </a>
           </li>
         </ul>
       </nav>
@@ -195,7 +199,9 @@
         </div>
 
         <!-- Filled by JS: the movie cards, or the error message (give the message col-span-full) -->
-        <div id="popular-movies" class="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"></div>
+        <div id="popular-movies">
+          <div class="popular-movies-wrapper grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"></div>
+        </div>
       </section>
     </main>
 
@@ -211,14 +217,13 @@
       aria-labelledby="search-title"
       class="m-auto w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl bg-booth text-cream shadow-2xl ring-1 shadow-amber/20 ring-white/10 backdrop:bg-ink/70 backdrop:backdrop-blur-sm"
     >
-      <div class="flex">
-        <div class="film-strip-card bg-frame"></div>
+      <div class="flex before:film-strip-card before:bg-frame after:film-strip-card after:bg-frame">
         <div class="min-w-0 flex-1 p-5 sm:p-6">
           <div class="mb-4 flex items-center justify-between gap-4">
             <!-- Filled by JS: Results for “{query}” -->
             <h2 id="search-title" class="font-display text-2xl font-bold"></h2>
             <form method="dialog">
-              <button type="submit" aria-label="Close search" class="flex size-8 items-center justify-center rounded-full border border-dust/40 text-dust transition hover:border-cream hover:text-cream">
+              <button aria-label="Close search" class="flex size-8 items-center justify-center rounded-full border border-dust/40 text-dust transition hover:border-cream hover:text-cream">
                 <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
@@ -226,10 +231,26 @@
             </form>
           </div>
           <!-- Filled by JS: "{n} films found" + the result cards, or the no-results / error message -->
-          <div id="search-results" class="max-h-[65vh] overflow-y-auto"></div>
-        </div>
-        <div class="film-strip-card bg-frame"></div>
+                    <div id="search-results" class="flex max-h-[65vh] flex-wrap justify-center gap-5 overflow-y-auto p-1 *:w-[calc(50%_-_0.625rem)] max-[451px]:*:w-full sm:*:w-[calc((100%_-_2.5rem)/3)]"></div>
       </div>
+    </dialog>
+
+    <dialog
+      id="trailer-dialog"
+      aria-labelledby="trailer-title"
+      class="m-auto w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl bg-booth text-cream shadow-2xl ring-1 shadow-amber/20 ring-white/10 backdrop:bg-ink/80 backdrop:backdrop-blur-sm"
+    >
+      <div class="flex items-center justify-between gap-4 px-5 py-3">
+        <h2 id="trailer-title" class="truncate font-display text-xl font-bold"></h2>
+        <form method="dialog">
+          <button aria-label="Close trailer" class="flex size-8 shrink-0 items-center justify-center rounded-full border border-dust/40 text-dust transition hover:border-cream hover:text-cream">
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div id="trailer-player" class="flex aspect-video items-center justify-center bg-ink px-6 text-center text-sm text-dust"></div>
     </dialog>
 
     <!-- Your TMDB token, from the copy you made of config.example.js. It has to
