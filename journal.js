@@ -250,6 +250,7 @@ const saveNote = (e) => {
   const favorite = favoritesList.find((item) => item.id === movieId);
 
   if (!favorite) return;
+  if (textarea.value === (favorite.note || '')) return;
 
   favorite.note = textarea.value;
   localStorage.setItem(storageKey, JSON.stringify(favoritesList));
