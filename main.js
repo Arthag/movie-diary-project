@@ -6,7 +6,8 @@ console.log("getTMDBData:", basic);
 */
 
 import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
-let favouriteMoviesIds = [];
+let favouriteMoviesObjects = JSON.parse(localStorage.getItem('favourites')) || [];
+let favouriteMoviesIds = favouriteMoviesObjects.map((movie) => movie.id);
 
 // main.js — Homepage
 //
@@ -171,18 +172,27 @@ async function handleSearchDialog(e) {
 // in localStorage — the Journal page reads it back out from there.
 
 function toggleFavourite(movie) {
+  let returnValue;
   if (favouriteMoviesIds.includes(movie.id)) {
     favouriteMoviesIds = favouriteMoviesIds.filter((id) => id !== movie.id);
-    return false;
+    favouriteMoviesObjects = favouriteMoviesObjects.filter((storedMovie) => storedMovie.id !== movie.id);
+    returnValue = false;
+  } else {
+    const { id, title, poster_path, release_date, vote_average, overview } = movie;
+    favouriteMoviesIds.push(movie.id);
+    const movieObject = { id, title, poster_path, release_date, vote_average, overview, note: '' };
+    favouriteMoviesObjects.push(movieObject);
+    returnValue = true;
   }
-
-  favouriteMoviesIds.push(movie.id);
-  return true;
+  localStorage.setItem('favourites', JSON.stringify(favouriteMoviesObjects));
+  return returnValue;
 }
 
 function isFavourite(movie) {
   return favouriteMoviesIds.includes(movie.id);
 }
+
+
 
 // ─── FR013 · Empty and error states ──────────────────────────────────────────
 // When the films cannot be loaded — TMDB is down, the token is wrong, the wifi
