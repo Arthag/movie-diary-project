@@ -8,7 +8,6 @@ console.log("getTMDBData:", basic);
 import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
 let favouriteMoviesObjects = JSON.parse(localStorage.getItem('favourites')) || [];
 let favouriteMoviesIds = favouriteMoviesObjects.map((movie) => movie.id);
-updateReelCount(favouriteMoviesObjects.length);
 
 // main.js — Homepage
 //
@@ -196,14 +195,7 @@ function toggleFavourite(movie) {
     returnValue = true;
   }
   localStorage.setItem('favourites', JSON.stringify(favouriteMoviesObjects));
-  updateReelCount(favouriteMoviesObjects.length);
   return returnValue;
-}
-
-function updateReelCount(count) {
-  const badge = document.querySelector('#reel-count');
-  badge.textContent = count > 99 ? '99+' : count;
-  badge.hidden = count === 0;
 }
 
 function isFavourite(movie) {

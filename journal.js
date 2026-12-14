@@ -151,14 +151,7 @@ const createMovieCard = (movie) => {
 
 
 
-const updateReelCount = (count) => {
-  const badge = document.querySelector('#reel-count');
-  badge.textContent = count > 99 ? '99+' : count;
-  badge.hidden = count === 0;
-};
-
 const updateCount = () => {
-  updateReelCount(favoritesList.length);
   if (favoritesList.length === 0) {
     favoritesCountElement.textContent = '';
   } else if (favoritesList.length === 1) {
@@ -225,3 +218,6 @@ function toggleCut(movie) {
 }
 
 renderFavourites();
+
+
+
