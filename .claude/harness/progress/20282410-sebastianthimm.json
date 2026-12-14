@@ -1,0 +1,21 @@
+{
+  "student": "20282410-sebastianthimm",
+  "unlocks": [
+    {
+      "task": "FR012",
+      "at": "2026-12-14T11:36:00.623Z",
+      "route": "written",
+      "branch": "FR012-btn-movie-to-local-storage",
+      "commits": [
+        "2b90f1f31a10370346ee87e6c154d5b4928b26f0",
+        "62abf6a2e97609093981d98207e9d3978576c3ce",
+        "c4ef0a8d61624214088760cd5135bf8cca1c76a8",
+        "7cbb57e20ea88530faa6d2fbd911d442ca393e73",
+        "98e67256ecd23f562fc8fff0abe45cadd7dd88e6",
+        "d61fab691513eea38028606c838080338efabb32",
+        "f81ee23469cf339e067d8a0023f74c672f03e72d",
+        "403afdb9882ec73a8af6c278e7c16662926ea144"
+      ]
+    }
+  ]
+}
