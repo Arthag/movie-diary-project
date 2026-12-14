@@ -123,6 +123,24 @@
       <p class="px-4 py-6 text-center text-xs text-dust">Movie Diary · This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
     </footer>
 
+    <dialog
+      id="trailer-dialog"
+      aria-labelledby="trailer-title"
+      class="m-auto w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl bg-booth text-cream shadow-2xl ring-1 shadow-amber/20 ring-white/10 backdrop:bg-ink/80 backdrop:backdrop-blur-sm"
+    >
+      <div class="flex items-center justify-between gap-4 px-5 py-3">
+        <h2 id="trailer-title" class="truncate font-display text-xl font-bold"></h2>
+        <form method="dialog">
+          <button aria-label="Close trailer" class="flex size-8 shrink-0 items-center justify-center rounded-full border border-dust/40 text-dust transition hover:border-cream hover:text-cream">
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div id="trailer-player" class="flex aspect-video items-center justify-center bg-ink px-6 text-center text-sm text-dust"></div>
+    </dialog>
+
     <script type="module" src="journal.js"></script>
   </body>
 </html>
