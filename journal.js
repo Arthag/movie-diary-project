@@ -2,13 +2,14 @@
 //
 // Yours to type, same as main.js. The markers are landmarks, not structure.
 // import { getTMDBData, TMDB_Popular, TMDB_Search } from './src/tmdb.js';
+import { TMDB_Trailer } from './src/tmdb.js';
 
 const storageKey = 'favourites';
 const favoritesListElement = document.querySelector('#favourites-list');
 const favoritesCountElement = document.querySelector('#favourites-count');
 let favoritesList = JSON.parse(localStorage.getItem(storageKey) || '[]');
 
-const createMovieCard = (movie) => {
+const createFavoriteMovieCard = (movie) => {
   let year = '—';
   if (movie.release_date) {
     year = movie.release_date.slice(0, 4);
@@ -41,6 +42,9 @@ const createMovieCard = (movie) => {
   img.src = poster;
   img.alt = movie.title + ' poster';
   img.className = 'mx-auto aspect-2/3 w-32 rounded object-cover sm:w-36';
+
+  const posterButton = createPosterButton(movie, img);
+  posterButton.classList.add('mx-auto', 'w-fit', 'self-start', 'rounded');
 
   const content = document.createElement('div');
   content.className = 'flex min-w-0 flex-col';
@@ -139,10 +143,56 @@ const createMovieCard = (movie) => {
   noteActions.append(savedText, saveButton);
 
   content.append(header, overview, label, noteBox, noteActions);
-  grid.append(img, content);
+  grid.append(posterButton, content);
   article.append(stripLeft, grid, stripRight);
 
   return article;
+}
+
+function createPosterButton(movie, img) {
+  const posterButton = document.createElement('button');
+  posterButton.type = 'button';
+  posterButton.className = 'group/poster relative flex overflow-hidden';
+  posterButton.setAttribute('aria-label', 'Play trailer: ' + movie.title);
+  posterButton.addEventListener('click', () => openTrailer(movie));
+
+  const overlay = document.createElement('span');
+  overlay.className = 'absolute inset-0 flex items-center justify-center bg-ink/60 opacity-0 transition group-hover/poster:opacity-100 group-focus-visible/poster:opacity-100';
+  overlay.innerHTML = '<span class="flex size-14 scale-90 items-center justify-center rounded-full bg-amber text-ink shadow-lg ring-4 ring-amber/30 transition group-hover/poster:scale-100"><svg class="ml-1 size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>';
+
+  posterButton.append(img, overlay);
+  return posterButton;
+}
+
+async function openTrailer(movie) {
+  const dialog = document.querySelector('#trailer-dialog');
+  const player = document.querySelector('#trailer-player');
+
+  document.querySelector('#trailer-title').textContent = movie.title;
+  player.replaceChildren('Loading trailer…');
+  dialog.onclose = () => player.replaceChildren();
+  dialog.showModal();
+
+  try {
+    const trailers = await TMDB_Trailer(movie.id);
+    if (!dialog.open) return;
+
+    if (trailers.length === 0) {
+      player.replaceChildren('The trailer could not be loaded.');
+      return;
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube.com/embed/' + trailers[0].key + '?autoplay=1';
+    iframe.title = movie.title + ' trailer';
+    iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.className = 'size-full';
+    player.replaceChildren(iframe);
+  } catch (error) {
+    console.error(error);
+    player.replaceChildren('The trailer could not be loaded.');
+  }
 }
 
 // ─── FR015 · Journal page display ────────────────────────────────────────────
@@ -183,7 +233,7 @@ const renderFavourites = () => {
   updateCount();
 
   favoritesList.forEach((movie) => {
-    favoritesListElement.prepend(createMovieCard(movie));
+    favoritesListElement.prepend(createFavoriteMovieCard(movie));
   });
 }
 
