@@ -176,7 +176,7 @@ const renderFavourites = () => {
   updateCount();
 
   favoritesList.forEach((movie) => {
-    favoritesListElement.append(createMovieCard(movie));
+    favoritesListElement.prepend(createMovieCard(movie));
   });
 }
 
