@@ -53,6 +53,7 @@ function addErrorMessage(text, container) {
 // ─── FR011 · Movie cards ─────────────────────────────────────────────────────
 // One card per movie: image, title, and enough info to be worth looking at.
 function createMovieCard(movie) {
+  console.log(movie);
   let year = '—';
   if (movie.release_date) {
     year = movie.release_date.slice(0, 4);
