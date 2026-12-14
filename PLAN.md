@@ -10,9 +10,9 @@ We leave out user accounts, extra pages and any feature beyond FR001–FR017.
 
 ## Team
 
-- Adrian - adrianojedaf@hotmail.com
-- Daniel - daniel.rohrlack@gmx.de
-- Sebastian - sebastian.thimm@gmail.com
+- Adrian - 74203912+adrianojedaf@users.noreply.github.com
+- Daniel - 5699657+Arthag@users.noreply.github.com
+- Sebastian - 20282410+sebastianthimm@users.noreply.github.com
 
 ## Tasks
 
@@ -26,15 +26,15 @@ We leave out user accounts, extra pages and any feature beyond FR001–FR017.
 
 - [X] Fetch popular movies and render them on the homepage on load (FR009) - Adrian
 - [X] Search input; show the results or a message in a dialog modal (FR010) - Adrian
-- [ ] "Add to my reel" button that stores the movie as an object in an array in localStorage (FR012) - <Name>
-- [ ] Empty and error states: say so when the movies cannot load or a search finds nothing (FR013) - <Name>
-- [ ] Favourite button shows if the movie is already in the journal, and flips on click (FR014) - <Name>
+- [ ] "Add to my reel" button that stores the movie as an object in an array in localStorage (FR012) - Sebastian
+- [ ] Empty and error states: say so when the movies cannot load or a search finds nothing (FR013) - Sebastian
+- [ ] Favourite button shows if the movie is already in the journal, and flips on click (FR014) - Sebastian
 
 ### Journal (`journal.js`)
 
-- [ ] Journal page lists the favourite movies from localStorage, with image, title and info (FR015) - <Name>
-- [ ] Personal text notes on each saved movie, stored in localStorage (FR016) - <Name>
-- [ ] Remove a saved movie from localStorage and update the view without a full reload (FR017) - <Name>
+- [ ] Journal page lists the favourite movies from localStorage, with image, title and info (FR015) - Daniel
+- [ ] Personal text notes on each saved movie, stored in localStorage (FR016) - Daniel
+- [ ] Remove a saved movie from localStorage and update the view without a full reload (FR017) - Adrian
 
 ## Favourite in localStorage
 
